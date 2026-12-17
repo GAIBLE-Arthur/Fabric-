@@ -1,35 +1,27 @@
-# Composants — POC Fabric App
+# GE Vernova | Component Intelligence — Proof of Concept
 
-Application de gestion de composants hébergée dans Microsoft Fabric (Fabric Apps),
-branchée sur la SQL database « DB » du workspace « salut ».
+Global Procurement & Supply Risk Management. Fabric App (Rayfin 2.1, React + Vite)
+reading and writing the Fabric SQL table `dbo.ComponentsPOC` (database `DB`,
+workspace `salut`) through the native `fabric-sqldatabase` connector.
+Synthetic data. No logo is used; colors are an approximation of the GE Vernova
+"evergreen" palette (no official hex codes are published).
 
-Deux vues : **Accueil** (rappels, points de commande, stock par distributeur,
-graphiques) et **Articles** (liste éditable). Chaque action est écrite directement
-dans la table `dbo.Components` :
+## Pages
 
-- Commander : passe le statut à « Commandé » ;
-- Réceptionner : ajoute la quantité proposée au stock et repasse « Disponible » ;
-- boutons − / + : met à jour le stock ;
-- pastille de statut : met à jour le statut ;
-- Nouvelle référence / Supprimer : insère ou supprime une ligne.
+- **Dashboard**: KPIs, risk / category / country breakdowns, lead-time distribution, shortages, ten highest-risk components.
+- **Components**: searchable, sortable, filterable, paginated grid; CSV export; refresh; view / edit / delete; add.
+- **Suppliers**: manufacturers and distributors derived from the table; select one to see its components.
+- **Supply Risks**: High/Critical risk, Delayed, End of Life or StockQty < DemandQty, with a documented priority score.
+- **Analytics**: lead time by manufacturer and category, risk distribution, inventory value, shortages, countries.
+- **Settings**: data source, signed-in user, theme, heuristic rules.
 
-## Mise en place
+Every write runs against SQL and the table is re-read afterwards. If SQL cannot be
+read, the app shows the error and no substitute data.
 
-1. Lancer `sql/01_components.sql` dans la SQL database (crée la table et 40 références).
-2. Dans un Codespace sur ce repo :
+## Code
 
-```sh
-npx npm@11 install
-npx rayfin connector add --type fabric-sqldatabase --workspace-id <ID_WORKSPACE> --item-id <ID_DB> --name components --operations read,create,update,delete
-git checkout -- packages/frontend/src/lib/connectors.ts rayfin/connectors/components/schema.ts rayfin/connectors/components/Components.ts
-npx rayfin up
-```
-
-Les deux ID se lisent dans l'URL de la base dans Fabric :
-`.../groups/<ID_WORKSPACE>/sqldatabases/<ID_DB>`.
-
-## Structure
-
-- `rayfin/connectors/components/` : description de la table pour le connecteur.
-- `packages/frontend/src/services/components.service.ts` : lecture et écriture en base.
-- `packages/frontend/src/ComponentsApp.tsx` et `src/erp/` : l'interface.
+- `rayfin/connectors/components/ComponentsPOC.ts`: entity for `dbo.ComponentsPOC` (check it against `metadata.json`).
+- `packages/frontend/src/services/components.service.ts`: list / create / update / delete.
+  Create lets SQL assign `ComponentID`; if SQL rejects it, it retries once with `MAX(ComponentID) + 1`.
+- `packages/frontend/src/gv/`: pages, panels, charts, business rules (`domain.ts`).
+- `sql/01_components.sql`: earlier seed for `dbo.Components` (not used by this app).
