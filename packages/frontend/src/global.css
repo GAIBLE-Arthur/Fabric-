@@ -8,44 +8,47 @@
    `useCssTheme()` and project them into a JS theme object (Vega's SVG output
    cannot resolve `var()` references). */
 @theme static {
-  --color-brand: #c2410c; /* bar/area fills, button-like brand surfaces */
-  --color-brand-foreground: #c2410c; /* line/point marks, branded text & emphasis */
-  --color-hover: #efede7; /* row/cell hover surface in DataGrid + visuals */
+  --color-brand: #1f5a8a; /* bar/area fills, button-like brand surfaces */
+  --color-brand-foreground: #1f5a8a; /* line/point marks, branded text & emphasis */
+  --color-hover: #eef3f8; /* row/cell hover surface in DataGrid + visuals */
 }
 
 @theme {
   /* Color tokens — light theme
      Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
      Each token has a -foreground pair for text on that surface. */
-  --color-background: #f6f5f1; /* page background */
-  --color-foreground: #1d1c1a; /* default text */
+  --color-background: #e8ecf0; /* page background */
+  --color-foreground: #1c2733; /* default text */
 
   --color-card: #ffffff; /* card surfaces */
-  --color-card-foreground: #1d1c1a;
+  --color-card-foreground: #1c2733;
 
   --color-popover: #ffffff; /* popover/dropdown surfaces */
-  --color-popover-foreground: #1d1c1a;
+  --color-popover-foreground: #1c2733;
 
-  --color-primary: #1d1c1a; /* primary actions & buttons */
-  --color-primary-foreground: #f6f5f1;
+  --color-primary: #1f5a8a; /* primary actions & buttons */
+  --color-primary-foreground: #ffffff;
 
-  --color-secondary: #efede7; /* secondary actions */
-  --color-secondary-foreground: #1d1c1a;
+  --color-secondary: #f3f5f7; /* secondary actions */
+  --color-secondary-foreground: #1c2733;
 
-  --color-muted: #ecebe5; /* subtle backgrounds */
-  --color-muted-foreground: #6b6860; /* subdued text */
+  --color-muted: #f0f3f6; /* subtle backgrounds */
+  --color-muted-foreground: #5d6b78; /* subdued text */
 
-  --color-accent: #efede7; /* accent highlights */
-  --color-accent-foreground: #1d1c1a;
+  --color-accent: #eef3f8; /* accent highlights */
+  --color-accent-foreground: #1c2733;
 
   --color-destructive: #b42318; /* errors & destructive actions */
   --color-destructive-foreground: #ffffff;
 
-  --color-border: #dedbd2; /* default border */
-  --color-input: #cfcbbf; /* input field borders */
-  --color-ring: #c2410c; /* focus rings */
+  --color-border: #d3dae1; /* default border */
+  --color-input: #c3ccd5; /* input field borders */
+  --color-ring: #1f5a8a; /* focus rings */
 
   /* Signal colors for inventory states */
+  --color-chrome: #1b2d3c; /* top navigation bar */
+  --color-chrome-foreground: #e6edf3;
+  --color-chrome-active: #2c4a63;
   --color-signal: #c2410c;
   --color-signal-soft: #fbeadf;
   --color-ok: #2f6b3a;
@@ -61,15 +64,15 @@
   --radius-none: 0;
   --radius-sm: 2px;
   --radius-md: 4px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  --radius-lg: 3px;
+  --radius-xl: 4px;
   --radius-2xl: 8px;
   --radius-3xl: 16px;
   --radius-4xl: 24px;
   --radius-5xl: 32px;
   --radius-6xl: 40px;
   --radius-full: 9999px;
-  --radius: 4px;
+  --radius: 3px;
 
   /* Spacing — 4px grid; use only these tokens, no interpolation. *-nudge = base − 2px.
      Usage: p-*, m-*, gap-* (e.g. p-400 gap-300) */
@@ -145,37 +148,40 @@
 @layer base {
   .dark {
     /* Color tokens — dark theme */
-    --color-background: #161513;
-    --color-foreground: #ece9e2;
+    --color-background: #11171d;
+    --color-foreground: #e3e8ee;
 
-    --color-card: #1e1d1a;
-    --color-card-foreground: #ece9e2;
+    --color-card: #19212a;
+    --color-card-foreground: #e3e8ee;
 
-    --color-popover: #1e1d1a;
-    --color-popover-foreground: #ece9e2;
+    --color-popover: #19212a;
+    --color-popover-foreground: #e3e8ee;
 
-    --color-primary: #ece9e2;
-    --color-primary-foreground: #161513;
+    --color-primary: #5fa3dc;
+    --color-primary-foreground: #0d1319;
 
-    --color-secondary: #26241f;
+    --color-secondary: #1f2933;
     --color-secondary-foreground: #ece9e2;
 
-    --color-muted: #23211d;
-    --color-muted-foreground: #9a968c;
+    --color-muted: #1d2630;
+    --color-muted-foreground: #93a1ae;
 
-    --color-accent: #2b2924;
-    --color-accent-foreground: #ece9e2;
+    --color-accent: #22303d;
+    --color-accent-foreground: #e3e8ee;
 
     --color-destructive: #f04438;
     --color-destructive-foreground: #161513;
 
-    --color-border: #34312b;
-    --color-input: #3d3a33;
-    --color-ring: #f97316;
+    --color-border: #2c3a47;
+    --color-input: #36475a;
+    --color-ring: #5fa3dc;
 
-    --color-brand: #f0773a;
-    --color-brand-foreground: #f0773a;
-    --color-hover: #2b2924;
+    --color-brand: #5fa3dc;
+    --color-brand-foreground: #5fa3dc;
+    --color-hover: #22303d;
+    --color-chrome: #0b1117;
+    --color-chrome-foreground: #d5dee7;
+    --color-chrome-active: #1d2c3a;
     --color-signal: #f0773a;
     --color-signal-soft: #3a2116;
     --color-ok: #7cc28a;

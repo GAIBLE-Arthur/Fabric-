@@ -3,11 +3,15 @@
 Application de gestion de composants hébergée dans Microsoft Fabric (Fabric Apps),
 branchée sur la SQL database « DB » du workspace « salut ».
 
-Chaque action dans l'app est écrite directement dans la table `dbo.Components` :
+Deux vues : **Accueil** (rappels, points de commande, stock par distributeur,
+graphiques) et **Articles** (liste éditable). Chaque action est écrite directement
+dans la table `dbo.Components` :
 
-- boutons − / + : met à jour le stock (`StockQty`) ;
-- pastille de statut : met à jour `Status` ;
-- Ajouter / Supprimer : insère ou supprime une ligne.
+- Commander : passe le statut à « Commandé » ;
+- Réceptionner : ajoute la quantité proposée au stock et repasse « Disponible » ;
+- boutons − / + : met à jour le stock ;
+- pastille de statut : met à jour le statut ;
+- Nouvelle référence / Supprimer : insère ou supprime une ligne.
 
 ## Mise en place
 
@@ -28,4 +32,4 @@ Les deux ID se lisent dans l'URL de la base dans Fabric :
 
 - `rayfin/connectors/components/` : description de la table pour le connecteur.
 - `packages/frontend/src/services/components.service.ts` : lecture et écriture en base.
-- `packages/frontend/src/ComponentsApp.tsx` : l'interface.
+- `packages/frontend/src/ComponentsApp.tsx` et `src/erp/` : l'interface.

@@ -35,24 +35,27 @@ vi.mock('@/services/components.service', async (importOriginal) => {
 import { ComponentsApp } from './ComponentsApp';
 
 describe('ComponentsApp', () => {
-  it('affiche les références et le nombre sous le seuil', async () => {
+  it('affiche les points de commande sur l\'accueil', async () => {
     render(<ComponentsApp />);
-    expect(await screen.findByText('STM32F407VGT6')).toBeInTheDocument();
-    expect(screen.getByText('RP2040')).toBeInTheDocument();
-    expect(screen.getByText('Sous le seuil', { selector: 'dt' }).nextSibling).toHaveTextContent('1');
+    expect(await screen.findByText('Points de commande')).toBeInTheDocument();
+    expect(screen.getAllByText('STM32F407VGT6').length).toBeGreaterThan(0);
+    expect(screen.getByText('1 sous le seuil')).toBeInTheDocument();
   });
 
-  it('écrit le nouveau stock quand on clique sur +', async () => {
+  it('réceptionne une commande : stock + quantité proposée, statut disponible', async () => {
     render(<ComponentsApp />);
-    fireEvent.click(await screen.findByLabelText('Ajouter 10 à STM32F407VGT6'));
-    await waitFor(() => expect(update).toHaveBeenCalledWith('1', { stockQty: 190 }));
+    fireEvent.click((await screen.findAllByRole('button', { name: 'Réceptionner' }))[0]);
+    await waitFor(() =>
+      expect(update).toHaveBeenCalledWith('1', { stockQty: 500, status: 'Available' })
+    );
   });
 
-  it('écrit le nouveau statut quand on le change', async () => {
+  it('écrit le stock et le statut depuis l\'onglet Articles', async () => {
     render(<ComponentsApp />);
-    fireEvent.change(await screen.findByLabelText('Statut de RP2040'), {
-      target: { value: 'Delayed' },
-    });
+    fireEvent.click(await screen.findByRole('button', { name: 'Articles' }));
+    fireEvent.click(screen.getAllByLabelText('Ajouter 100 à RP2040')[0]);
+    await waitFor(() => expect(update).toHaveBeenCalledWith('2', { stockQty: 3100 }));
+    fireEvent.change(screen.getAllByLabelText('Statut de RP2040')[0], { target: { value: 'Delayed' } });
     await waitFor(() => expect(update).toHaveBeenCalledWith('2', { status: 'Delayed' }));
   });
 });
