@@ -1,0 +1,212 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+/* Bridged tokens — kept in `@theme static` so the CSS vars are always
+   emitted, not tree-shaken when no Tailwind utility consumes them.
+   Required because <VegaVisual> and <DataGrid> read these at runtime via
+   `useCssTheme()` and project them into a JS theme object (Vega's SVG output
+   cannot resolve `var()` references). */
+@theme static {
+  --color-brand: #c2410c; /* bar/area fills, button-like brand surfaces */
+  --color-brand-foreground: #c2410c; /* line/point marks, branded text & emphasis */
+  --color-hover: #efede7; /* row/cell hover surface in DataGrid + visuals */
+}
+
+@theme {
+  /* Color tokens — light theme
+     Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
+     Each token has a -foreground pair for text on that surface. */
+  --color-background: #f6f5f1; /* page background */
+  --color-foreground: #1d1c1a; /* default text */
+
+  --color-card: #ffffff; /* card surfaces */
+  --color-card-foreground: #1d1c1a;
+
+  --color-popover: #ffffff; /* popover/dropdown surfaces */
+  --color-popover-foreground: #1d1c1a;
+
+  --color-primary: #1d1c1a; /* primary actions & buttons */
+  --color-primary-foreground: #f6f5f1;
+
+  --color-secondary: #efede7; /* secondary actions */
+  --color-secondary-foreground: #1d1c1a;
+
+  --color-muted: #ecebe5; /* subtle backgrounds */
+  --color-muted-foreground: #6b6860; /* subdued text */
+
+  --color-accent: #efede7; /* accent highlights */
+  --color-accent-foreground: #1d1c1a;
+
+  --color-destructive: #b42318; /* errors & destructive actions */
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #dedbd2; /* default border */
+  --color-input: #cfcbbf; /* input field borders */
+  --color-ring: #c2410c; /* focus rings */
+
+  /* Signal colors for inventory states */
+  --color-signal: #c2410c;
+  --color-signal-soft: #fbeadf;
+  --color-ok: #2f6b3a;
+  --color-ok-soft: #e5efe4;
+  --color-warn: #8a5a06;
+  --color-warn-soft: #f6ead0;
+  --color-crit: #b42318;
+  --color-crit-soft: #f9e3e0;
+  --color-info: #35567a;
+  --color-info-soft: #e3eaf2;
+
+
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 16px;
+  --radius-4xl: 24px;
+  --radius-5xl: 32px;
+  --radius-6xl: 40px;
+  --radius-full: 9999px;
+  --radius: 4px;
+
+  /* Spacing — 4px grid; use only these tokens, no interpolation. *-nudge = base − 2px.
+     Usage: p-*, m-*, gap-* (e.g. p-400 gap-300) */
+  --spacing-none: 0;
+  --spacing-100-nudge: 2px;
+  --spacing-100: 4px;
+  --spacing-200-nudge: 6px;
+  --spacing-200: 8px;
+  --spacing-300-nudge: 10px;
+  --spacing-300: 12px;
+  --spacing-400: 16px;
+  --spacing-500: 20px;
+  --spacing-600: 24px;
+  --spacing-700: 28px;
+  --spacing-800: 32px;
+
+  /* Font Sizes — 100-based scale 
+     Usage: text-* (e.g. text-300, text-hero-900) */
+  --text-100: 10px;
+  --text-200: 12px;
+  --text-300: 14px;
+  --text-400: 16px;
+  --text-500: 20px;
+  --text-600: 24px;
+  --text-hero-700: 28px;
+  --text-hero-800: 32px;
+  --text-hero-900: 40px;
+  --text-hero-1000: 68px;
+
+  /* Line Heights — paired with font sizes
+     Usage: leading-* (e.g. leading-300) */
+  --leading-100: 14px;
+  --leading-200: 16px;
+  --leading-300: 20px;
+  --leading-400: 22px;
+  --leading-500: 28px;
+  --leading-600: 32px;
+  --leading-hero-700: 36px;
+  --leading-hero-800: 40px;
+  --leading-hero-900: 52px;
+  --leading-hero-1000: 92px;
+
+  /* Font Weights
+     Usage: font-* (e.g. font-semibold) */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Font Families
+     Usage: font-* (e.g. font-heading, font-base) */
+  --font-heading: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-base: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-monospace: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --font-numeric: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  /* Icon Sizes — 100-based scale
+     Usage: icon-size-* custom utility (e.g. icon-size-200) */
+  --icon-size-100: 12px;
+  --icon-size-200: 16px;
+  --icon-size-300: 20px;
+  --icon-size-400: 24px;
+  --icon-size-500: 28px;
+  --icon-size-600: 32px;
+  --icon-size-700: 48px;
+}
+
+@utility icon-size-* {
+  width: --value(--icon-size-*);
+  height: --value(--icon-size-*);
+}
+
+@layer base {
+  .dark {
+    /* Color tokens — dark theme */
+    --color-background: #161513;
+    --color-foreground: #ece9e2;
+
+    --color-card: #1e1d1a;
+    --color-card-foreground: #ece9e2;
+
+    --color-popover: #1e1d1a;
+    --color-popover-foreground: #ece9e2;
+
+    --color-primary: #ece9e2;
+    --color-primary-foreground: #161513;
+
+    --color-secondary: #26241f;
+    --color-secondary-foreground: #ece9e2;
+
+    --color-muted: #23211d;
+    --color-muted-foreground: #9a968c;
+
+    --color-accent: #2b2924;
+    --color-accent-foreground: #ece9e2;
+
+    --color-destructive: #f04438;
+    --color-destructive-foreground: #161513;
+
+    --color-border: #34312b;
+    --color-input: #3d3a33;
+    --color-ring: #f97316;
+
+    --color-brand: #f0773a;
+    --color-brand-foreground: #f0773a;
+    --color-hover: #2b2924;
+    --color-signal: #f0773a;
+    --color-signal-soft: #3a2116;
+    --color-ok: #7cc28a;
+    --color-ok-soft: #1c2e20;
+    --color-warn: #e3a13b;
+    --color-warn-soft: #33260f;
+    --color-crit: #f0705f;
+    --color-crit-soft: #3a1a16;
+    --color-info: #8fb2d9;
+    --color-info-soft: #1b2633;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased font-base;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
