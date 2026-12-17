@@ -78,7 +78,6 @@ VALUES
 -- Interfaces
 ('TJA1050T/CM,118',    'Transceiver CAN haute vitesse, SOIC-8',    'Interfaces',       'NXP',                'Mouser',        'Pays-Bas',      0,  1.0500,   140,     0, 'High',     'End of Life'),
 ('ISO7741DWR',         'Isolateur numérique 4 voies, SOIC-16',     'Interfaces',       'Texas Instruments',  'Digi-Key',      'États-Unis',   84,  4.2000,    95,   100, 'High',     'On Order');
-GO
 
 SELECT Category, COUNT(*) AS NbReferences, SUM(StockQty * PriceUSD) AS ValeurStockUSD
 FROM dbo.Components
