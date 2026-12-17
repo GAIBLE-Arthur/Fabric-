@@ -1,161 +1,129 @@
-import type { CrudApi } from '@/components/useCrud';
 import { getRayfinClient } from '@/lib/rayfin-client';
 
-/** Une ligne de dbo.Components telle que l'interface la manipule. */
-export interface ComponentRow {
-  id: string;
+/**
+ * One row of dbo.ComponentsPOC. Fabric SQL is the single source of truth:
+ * every function below reads from or writes to the table through the native
+ * fabric-sqldatabase connector. Nothing is cached in browser storage.
+ */
+export interface Component {
+  componentId: number;
   partNumber: string;
-  componentName: string;
+  description: string;
   category: string;
   manufacturer: string;
-  supplier: string;
+  distributor: string;
   country: string;
-  leadTimeDays: number;
-  priceUSD: number;
-  stockQty: number;
-  reorderPoint: number;
+  leadTimeDays: number | null;
+  unitPrice: number | null;
+  stockQty: number | null;
+  demandQty: number | null;
   riskLevel: string;
   status: string;
 }
 
-export type ComponentInput = Omit<ComponentRow, 'id'>;
+export type ComponentInput = Omit<Component, 'componentId'>;
 
-export const RISK_LEVELS = ['Low', 'Medium', 'High', 'Critical'] as const;
-export const STATUSES = ['Available', 'On Order', 'Delayed', 'End of Life'] as const;
-
-export const RISK_LABEL: Record<string, string> = {
-  Low: 'Faible',
-  Medium: 'Moyen',
-  High: 'Élevé',
-  Critical: 'Critique',
-};
-
-export const STATUS_LABEL: Record<string, string> = {
-  Available: 'Disponible',
-  'On Order': 'Commandé',
-  Delayed: 'En retard',
-  'End of Life': 'Fin de vie',
-};
-
-const FIELDS = [
+export const COLUMNS = [
   'componentId',
   'partNumber',
-  'componentName',
+  'description',
   'category',
   'manufacturer',
-  'supplier',
+  'distributor',
   'country',
   'leadTimeDays',
-  'priceUSD',
+  'unitPrice',
   'stockQty',
-  'reorderPoint',
+  'demandQty',
   'riskLevel',
   'status',
 ] as const;
 
-type Raw = Partial<Record<(typeof FIELDS)[number], string | number | null>>;
-
-const TEXT_KEYS = [
+const TEXT = [
   'partNumber',
-  'componentName',
+  'description',
   'category',
   'manufacturer',
-  'supplier',
+  'distributor',
   'country',
   'riskLevel',
   'status',
 ] as const;
-const NUMBER_KEYS = [
-  'leadTimeDays',
-  'priceUSD',
-  'stockQty',
-  'reorderPoint',
-] as const;
+const NUMERIC = ['leadTimeDays', 'unitPrice', 'stockQty', 'demandQty'] as const;
 
-function toNumber(value: string | number | null | undefined): number {
-  const n = Number(value);
-  return Number.isFinite(n) ? n : 0;
+type Raw = Partial<Record<(typeof COLUMNS)[number], string | number | null>>;
+
+function num(v: string | number | null | undefined): number | null {
+  if (v === null || v === undefined || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
 }
 
-/** Convertit ce que renvoie l'API ; ne garde que les champs présents. */
-function fromRaw(raw: Raw): Partial<ComponentRow> {
-  const row: Partial<ComponentRow> = {};
-  if (raw.componentId !== undefined && raw.componentId !== null)
-    row.id = String(raw.componentId);
-  for (const k of TEXT_KEYS)
-    if (raw[k] !== undefined) row[k] = raw[k] === null ? '' : String(raw[k]);
-  for (const k of NUMBER_KEYS)
-    if (raw[k] !== undefined) row[k] = toNumber(raw[k]);
-  return row;
+export function fromRaw(raw: Raw): Component {
+  const c = { componentId: Number(raw.componentId) } as Component;
+  for (const k of TEXT) c[k] = raw[k] === null || raw[k] === undefined ? '' : String(raw[k]);
+  for (const k of NUMERIC) c[k] = num(raw[k]);
+  return c;
 }
 
-function toFull(raw: Raw): ComponentRow {
-  return {
-    id: '',
-    partNumber: '',
-    componentName: '',
-    category: '',
-    manufacturer: '',
-    supplier: '',
-    country: '',
-    leadTimeDays: 0,
-    priceUSD: 0,
-    stockQty: 0,
-    reorderPoint: 0,
-    riskLevel: 'Low',
-    status: 'Available',
-    ...fromRaw(raw),
-  };
-}
-
-/** Ne garde que les colonnes de la table, texte nettoyé. */
-function toWrite(input: Partial<ComponentInput>): Partial<ComponentInput> {
-  const out: Partial<ComponentInput> = {};
-  for (const k of TEXT_KEYS) {
+function toWrite(input: Partial<ComponentInput>) {
+  const out: Record<string, string | number> = {};
+  for (const k of TEXT) {
     const v = input[k];
     if (v !== undefined) out[k] = v.trim();
   }
-  for (const k of NUMBER_KEYS) {
+  for (const k of NUMERIC) {
     const v = input[k];
-    if (v !== undefined) out[k] = v;
+    if (v !== undefined && v !== null) out[k] = v;
   }
   return out;
 }
 
 async function table() {
-  return (await getRayfinClient()).connectors.components.Components;
+  const client = await getRayfinClient();
+  return client.connectors.components.ComponentsPOC;
 }
 
-export const componentsApi: CrudApi<ComponentRow> = {
-  async list() {
-    const rows = await (await table())
-      .select([...FIELDS])
-      .orderBy({ componentId: 'asc' })
-      .first(5000)
+export async function listComponents(): Promise<Component[]> {
+  const rows = await (await table())
+    .select([...COLUMNS])
+    .orderBy({ componentId: 'asc' })
+    .first(10000)
+    .execute();
+  return (rows as Raw[]).map(fromRaw);
+}
+
+/**
+ * Inserts a row. ComponentID generation, in order:
+ * 1. let SQL assign it (works when the column is IDENTITY or has a default);
+ * 2. if SQL rejects an insert without ComponentID, retry once with
+ *    MAX(ComponentID) + 1, read fresh from the table just before the insert.
+ */
+export async function createComponent(input: ComponentInput): Promise<Component> {
+  const t = await table();
+  const payload = toWrite(input);
+  try {
+    return fromRaw((await t.create(payload as never)) as Raw);
+  } catch (firstError) {
+    const latest = await t
+      .select(['componentId'])
+      .orderBy({ componentId: 'desc' })
+      .first(1)
       .execute();
-    return (rows as Raw[]).map(toFull);
-  },
-  async create(input) {
-    const created = await (await table()).create(
-      toWrite(input) as ComponentInput
-    );
-    return toFull(created as Raw);
-  },
-  async update(id, patch) {
-    const saved = await (await table()).update(
-      { componentId: Number(id) },
-      toWrite(patch)
-    );
-    const row = fromRaw(saved as Raw);
-    delete row.id;
-    return row;
-  },
-  async remove(id) {
-    await (await table()).delete({ componentId: Number(id) });
-  },
-};
+    const nextId = (Number((latest as Raw[])[0]?.componentId) || 0) + 1;
+    try {
+      return fromRaw((await t.create({ ...payload, componentId: nextId } as never)) as Raw);
+    } catch {
+      throw firstError;
+    }
+  }
+}
 
-export const isBelowReorder = (c: ComponentRow) =>
-  c.status !== 'End of Life' && c.stockQty < c.reorderPoint;
+export async function updateComponent(id: number, patch: Partial<ComponentInput>): Promise<Component> {
+  const saved = await (await table()).update({ componentId: id }, toWrite(patch));
+  return fromRaw(saved as Raw);
+}
 
-export const stockValue = (c: ComponentRow) => c.stockQty * c.priceUSD;
+export async function deleteComponent(id: number): Promise<void> {
+  await (await table()).delete({ componentId: id });
+}

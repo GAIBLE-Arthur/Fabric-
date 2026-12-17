@@ -10,12 +10,10 @@ vi.mock('@/services/components.service', async (importOriginal) => {
     await importOriginal<typeof import('@/services/components.service')>();
   return {
     ...actual,
-    componentsApi: {
-      list: async () => [],
-      create: vi.fn(),
-      update: vi.fn(),
-      remove: vi.fn(),
-    },
+    listComponents: async () => [],
+    createComponent: vi.fn(),
+    updateComponent: vi.fn(),
+    deleteComponent: vi.fn(),
   };
 });
 
@@ -62,7 +60,7 @@ describe('protected app content with standalone sign-in', () => {
     );
     render(<Root rayfinAuthService={auth} />);
     expect(
-      screen.queryByRole('heading', { name: 'Accueil' })
+      screen.queryByRole('heading', { name: 'Dashboard' })
     ).toBeNull();
     expect(screen.getByText('Connecting to Fabric…')).toBeVisible();
   });
@@ -73,7 +71,7 @@ describe('protected app content with standalone sign-in', () => {
       await screen.findByRole('button', { name: 'Sign in with Microsoft' })
     ).toBeVisible();
     expect(
-      screen.queryByRole('heading', { name: 'Accueil' })
+      screen.queryByRole('heading', { name: 'Dashboard' })
     ).toBeNull();
     expect(screen.queryByText(/outside Fabric/)).toBeNull();
   });
@@ -84,7 +82,7 @@ describe('protected app content with standalone sign-in', () => {
     render(<Root rayfinAuthService={auth} />);
     expect(
       await screen.findByRole('heading', {
-        name: 'Accueil',
+        name: 'Dashboard',
       })
     ).toBeVisible();
     expect(auth.signIn).not.toHaveBeenCalled();
@@ -101,7 +99,7 @@ describe('protected app content with standalone sign-in', () => {
       await screen.findByRole('button', { name: 'Sign in with Microsoft' })
     ).toBeVisible();
     expect(
-      screen.queryByRole('heading', { name: 'Accueil' })
+      screen.queryByRole('heading', { name: 'Dashboard' })
     ).toBeNull();
   });
 
@@ -115,13 +113,13 @@ describe('protected app content with standalone sign-in', () => {
       name: 'Try Sign in with Microsoft',
     });
     expect(
-      screen.queryByRole('heading', { name: 'Accueil' })
+      screen.queryByRole('heading', { name: 'Dashboard' })
     ).toBeNull();
     await act(async () => fireEvent.click(button));
     expect(auth.signIn).toHaveBeenCalledTimes(1);
     expect(
       await screen.findByRole('heading', {
-        name: 'Accueil',
+        name: 'Dashboard',
       })
     ).toBeVisible();
   });
@@ -140,7 +138,7 @@ describe('protected app content with standalone sign-in', () => {
       'Sign-in was cancelled.'
     );
     expect(
-      screen.queryByRole('heading', { name: 'Accueil' })
+      screen.queryByRole('heading', { name: 'Dashboard' })
     ).toBeNull();
   });
 
@@ -156,7 +154,7 @@ describe('protected app content with standalone sign-in', () => {
     render(<Root rayfinAuthService={auth} />);
     expect(
       await screen.findByRole('heading', {
-        name: 'Accueil',
+        name: 'Dashboard',
       })
     ).toBeVisible();
     await act(async () => notify?.(null));
@@ -164,7 +162,7 @@ describe('protected app content with standalone sign-in', () => {
       await screen.findByRole('button', { name: 'Sign in with Microsoft' })
     ).toBeVisible();
     expect(
-      screen.queryByRole('heading', { name: 'Accueil' })
+      screen.queryByRole('heading', { name: 'Dashboard' })
     ).toBeNull();
     expect(unsubscribe).toHaveBeenCalled();
   });
@@ -176,7 +174,7 @@ describe('protected app content with standalone sign-in', () => {
   ])('fails closed for $kind configuration', async (config) => {
     await act(async () => render(<Root rayfinAuthService={service(config)} />));
     expect(
-      screen.queryByRole('heading', { name: 'Accueil' })
+      screen.queryByRole('heading', { name: 'Dashboard' })
     ).toBeNull();
     expect(
       screen.queryByRole('button', { name: 'Sign in with Microsoft' })

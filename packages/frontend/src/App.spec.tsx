@@ -14,12 +14,10 @@ vi.mock('@/services/components.service', async (importOriginal) => {
     await importOriginal<typeof import('@/services/components.service')>();
   return {
     ...actual,
-    componentsApi: {
-      list: async () => [],
-      create: vi.fn(),
-      update: vi.fn(),
-      remove: vi.fn(),
-    },
+    listComponents: async () => [],
+    createComponent: vi.fn(),
+    updateComponent: vi.fn(),
+    deleteComponent: vi.fn(),
   };
 });
 

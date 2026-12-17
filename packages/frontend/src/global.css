@@ -8,57 +8,57 @@
    `useCssTheme()` and project them into a JS theme object (Vega's SVG output
    cannot resolve `var()` references). */
 @theme static {
-  --color-brand: #1f5a8a; /* bar/area fills, button-like brand surfaces */
-  --color-brand-foreground: #1f5a8a; /* line/point marks, branded text & emphasis */
-  --color-hover: #eef3f8; /* row/cell hover surface in DataGrid + visuals */
+  --color-brand: #00695c; /* bar/area fills, button-like brand surfaces */
+  --color-brand-foreground: #00695c; /* line/point marks, branded text & emphasis */
+  --color-hover: #f1f5f2; /* row/cell hover surface in DataGrid + visuals */
 }
 
 @theme {
   /* Color tokens — light theme
      Usage: bg-*, text-*, border-* (e.g. bg-primary text-primary-foreground)
      Each token has a -foreground pair for text on that surface. */
-  --color-background: #e8ecf0; /* page background */
-  --color-foreground: #1c2733; /* default text */
+  --color-background: #fafaf8; /* page background */
+  --color-foreground: #1a2321; /* default text */
 
   --color-card: #ffffff; /* card surfaces */
-  --color-card-foreground: #1c2733;
+  --color-card-foreground: #1a2321;
 
   --color-popover: #ffffff; /* popover/dropdown surfaces */
-  --color-popover-foreground: #1c2733;
+  --color-popover-foreground: #1a2321;
 
-  --color-primary: #1f5a8a; /* primary actions & buttons */
+  --color-primary: #00695c; /* primary actions & buttons */
   --color-primary-foreground: #ffffff;
 
-  --color-secondary: #f3f5f7; /* secondary actions */
-  --color-secondary-foreground: #1c2733;
+  --color-secondary: #f3f5f2; /* secondary actions */
+  --color-secondary-foreground: #1a2321;
 
-  --color-muted: #f0f3f6; /* subtle backgrounds */
-  --color-muted-foreground: #5d6b78; /* subdued text */
+  --color-muted: #f1f3f0; /* subtle backgrounds */
+  --color-muted-foreground: #5c6966; /* subdued text */
 
-  --color-accent: #eef3f8; /* accent highlights */
-  --color-accent-foreground: #1c2733;
+  --color-accent: #eaf3ef; /* accent highlights */
+  --color-accent-foreground: #0b2b2a;
 
-  --color-destructive: #b42318; /* errors & destructive actions */
+  --color-destructive: #c62828; /* errors & destructive actions */
   --color-destructive-foreground: #ffffff;
 
-  --color-border: #d3dae1; /* default border */
-  --color-input: #c3ccd5; /* input field borders */
-  --color-ring: #1f5a8a; /* focus rings */
+  --color-border: #e1e5e0; /* default border */
+  --color-input: #c9d0cb; /* input field borders */
+  --color-ring: #00695c; /* focus rings */
 
   /* Signal colors for inventory states */
-  --color-chrome: #1b2d3c; /* top navigation bar */
-  --color-chrome-foreground: #e6edf3;
-  --color-chrome-active: #2c4a63;
-  --color-signal: #c2410c;
-  --color-signal-soft: #fbeadf;
-  --color-ok: #2f6b3a;
-  --color-ok-soft: #e5efe4;
-  --color-warn: #8a5a06;
-  --color-warn-soft: #f6ead0;
-  --color-crit: #b42318;
-  --color-crit-soft: #f9e3e0;
-  --color-info: #35567a;
-  --color-info-soft: #e3eaf2;
+  --color-chrome: #0b2b2a; /* top navigation bar */
+  --color-chrome-foreground: #e7f0ec;
+  --color-chrome-active: #164341;
+  --color-signal: #d9480f;
+  --color-signal-soft: #fff0e6;
+  --color-ok: #2e7d32;
+  --color-ok-soft: #e8f5e9;
+  --color-warn: #a86500;
+  --color-warn-soft: #fff4d6;
+  --color-crit: #c62828;
+  --color-crit-soft: #fdecea;
+  --color-info: #2f6690;
+  --color-info-soft: #e6f0f8;
 
 
   --radius-none: 0;
@@ -124,10 +124,10 @@
 
   /* Font Families
      Usage: font-* (e.g. font-heading, font-base) */
-  --font-heading: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-base: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-monospace: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
-  --font-numeric: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --font-heading: 'Segoe UI Variable Display', 'Segoe UI', 'Source Sans 3', -apple-system, sans-serif;
+  --font-base: 'Segoe UI Variable Text', 'Segoe UI', 'Source Sans 3', -apple-system, sans-serif;
+  --font-monospace: 'Cascadia Mono', 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --font-numeric: 'Segoe UI Variable Text', 'Segoe UI', 'Source Sans 3', -apple-system, sans-serif;
 
   /* Icon Sizes — 100-based scale
      Usage: icon-size-* custom utility (e.g. icon-size-200) */
@@ -148,50 +148,50 @@
 @layer base {
   .dark {
     /* Color tokens — dark theme */
-    --color-background: #11171d;
-    --color-foreground: #e3e8ee;
+    --color-background: #0f1615;
+    --color-foreground: #e3ebe8;
 
-    --color-card: #19212a;
-    --color-card-foreground: #e3e8ee;
+    --color-card: #16201f;
+    --color-card-foreground: #e3ebe8;
 
-    --color-popover: #19212a;
-    --color-popover-foreground: #e3e8ee;
+    --color-popover: #16201f;
+    --color-popover-foreground: #e3ebe8;
 
-    --color-primary: #5fa3dc;
-    --color-primary-foreground: #0d1319;
+    --color-primary: #4db6a4;
+    --color-primary-foreground: #06201d;
 
-    --color-secondary: #1f2933;
+    --color-secondary: #1c2827;
     --color-secondary-foreground: #ece9e2;
 
-    --color-muted: #1d2630;
-    --color-muted-foreground: #93a1ae;
+    --color-muted: #1a2524;
+    --color-muted-foreground: #93a5a0;
 
-    --color-accent: #22303d;
-    --color-accent-foreground: #e3e8ee;
+    --color-accent: #1d302d;
+    --color-accent-foreground: #e3ebe8;
 
-    --color-destructive: #f04438;
-    --color-destructive-foreground: #161513;
+    --color-destructive: #ef5350;
+    --color-destructive-foreground: #0f1615;
 
-    --color-border: #2c3a47;
-    --color-input: #36475a;
-    --color-ring: #5fa3dc;
+    --color-border: #2a3836;
+    --color-input: #344643;
+    --color-ring: #4db6a4;
 
-    --color-brand: #5fa3dc;
-    --color-brand-foreground: #5fa3dc;
-    --color-hover: #22303d;
-    --color-chrome: #0b1117;
-    --color-chrome-foreground: #d5dee7;
-    --color-chrome-active: #1d2c3a;
-    --color-signal: #f0773a;
-    --color-signal-soft: #3a2116;
-    --color-ok: #7cc28a;
-    --color-ok-soft: #1c2e20;
-    --color-warn: #e3a13b;
-    --color-warn-soft: #33260f;
-    --color-crit: #f0705f;
-    --color-crit-soft: #3a1a16;
-    --color-info: #8fb2d9;
-    --color-info-soft: #1b2633;
+    --color-brand: #4db6a4;
+    --color-brand-foreground: #4db6a4;
+    --color-hover: #1d2a28;
+    --color-chrome: #07110f;
+    --color-chrome-foreground: #d6e4df;
+    --color-chrome-active: #12302d;
+    --color-signal: #ff8a4c;
+    --color-signal-soft: #3a2014;
+    --color-ok: #81c784;
+    --color-ok-soft: #1a2e1c;
+    --color-warn: #f2b64b;
+    --color-warn-soft: #33280f;
+    --color-crit: #ef6b67;
+    --color-crit-soft: #3a1918;
+    --color-info: #7fb3dc;
+    --color-info-soft: #16283a;
   }
 }
 
