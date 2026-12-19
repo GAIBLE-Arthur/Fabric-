@@ -1,17 +1,17 @@
 import type { GraphQLBackedConnector } from '@microsoft/rayfin-connector-fabric-graphql';
 import type { ConnectorConfig } from '@microsoft/rayfin-connectors';
 
-import { ComponentsPOC } from './ComponentsPOC.js';
+import { Components } from './Components.js';
 
-export { ComponentsPOC } from './ComponentsPOC.js';
+export { Components } from './Components.js';
 
 export const connectorConfig = {
   connector: 'fabric-sqldatabase',
   operations: ['read', 'create', 'update', 'delete'],
-  entities: { ComponentsPOC },
+  entities: { Components },
 } as const satisfies ConnectorConfig;
 
 export type ComponentsSchema = GraphQLBackedConnector<
-  { ComponentsPOC: typeof ComponentsPOC },
+  { Components: typeof Components },
   typeof connectorConfig
 >;

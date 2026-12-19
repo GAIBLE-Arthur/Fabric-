@@ -16,7 +16,7 @@ function message(e: unknown) {
 }
 
 /**
- * Loads dbo.ComponentsPOC and exposes CRUD. Writes are not optimistic:
+ * Loads dbo.Components and exposes CRUD. Writes are not optimistic:
  * each mutation runs against SQL, then the table is re-read so the screen
  * only ever shows what the database actually holds.
  */

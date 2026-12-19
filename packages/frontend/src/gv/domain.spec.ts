@@ -36,7 +36,7 @@ describe('domain rules', () => {
 
 const t = vi.hoisted(() => ({ create: vi.fn(), select: vi.fn() }));
 vi.mock('@/lib/rayfin-client', () => ({
-  getRayfinClient: async () => ({ connectors: { components: { ComponentsPOC: t } } }),
+  getRayfinClient: async () => ({ connectors: { components: { Components: t } } }),
 }));
 
 describe('createComponent ID strategy', () => {

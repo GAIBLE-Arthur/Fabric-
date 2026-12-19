@@ -5,7 +5,6 @@ import {
   Boxes,
   Building2,
   LayoutDashboard,
-  Menu,
   RefreshCw,
   Search,
   Settings,
@@ -44,7 +43,6 @@ export function ComponentsApp() {
   const [page, setPage] = useState<Page>('dashboard');
   const [filters, setFilters] = useState<ComponentFilters>({});
   const [filterKey, setFilterKey] = useState(0);
-  const [navOpen, setNavOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [panel, setPanel] = useState<PanelMode | null>(null);
   const [confirm, setConfirm] = useState<Component | null>(null);
@@ -64,14 +62,13 @@ export function ComponentsApp() {
       setFilterKey((k) => k + 1);
     }
     setPage(p);
-    setNavOpen(false);
     window.scrollTo({ top: 0 });
   };
 
   const refresh = async () => {
     try {
       await store.refresh();
-      toast('success', 'Data refreshed from dbo.ComponentsPOC.');
+      toast('success', 'Data refreshed from dbo.Components.');
     } catch (e) {
       toast('error', `Refresh failed: ${errorText(e)}`);
     }
@@ -117,113 +114,89 @@ export function ComponentsApp() {
     ? user.split('@')[0].split(/[._-]/).map((p) => p[0]?.toUpperCase()).join('').slice(0, 2)
     : '?';
 
-  const sidebar = (
-    <nav aria-label="Main" className="flex h-full flex-col bg-chrome text-chrome-foreground">
-      <div className="px-400 pb-400 pt-500">
-        <div className="text-300 font-bold tracking-tight">GE Vernova</div>
-        <div className="text-200 opacity-75">Component Intelligence</div>
-      </div>
-      <ul className="flex-1 space-y-[2px] px-200">
-        {NAV.map(({ page: p, label, icon: Icon }) => (
-          <li key={p}>
-            <button
-              type="button"
-              onClick={() => go(p)}
-              aria-current={page === p ? 'page' : undefined}
-              className={cn(
-                'flex w-full items-center gap-300 rounded-md px-300 py-200 text-300 font-medium outline-none focus-visible:outline-2 focus-visible:outline-chrome-foreground',
-                page === p ? 'bg-chrome-active text-white shadow-[inset_3px_0_0_#8dbf6a]' : 'opacity-80 hover:bg-chrome-active/60 hover:opacity-100'
-              )}
-            >
-              <Icon className="icon-size-200" />
-              {label}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div className="m-300 rounded-md border border-chrome-active px-300 py-200 text-100 opacity-80">
-        Proof of Concept · Synthetic Data
-      </div>
-    </nav>
-  );
-
   return (
     <ToastContext.Provider value={toast}>
-      <div className="min-h-full bg-background lg:grid lg:grid-cols-[232px_minmax(0,1fr)]">
-        <aside className="sticky top-0 hidden h-screen lg:block">{sidebar}</aside>
-        {navOpen ? (
-          <div className="fixed inset-0 z-40 flex lg:hidden">
-            <div className="w-[248px]">{sidebar}</div>
-            <button type="button" className="flex-1 bg-chrome/40" aria-label="Close menu" onClick={() => setNavOpen(false)} />
-          </div>
-        ) : null}
+      <div className="min-h-full bg-background lg:grid lg:grid-cols-[58px_minmax(0,1fr)]">
+        <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 flex h-[56px] items-center justify-around bg-chrome px-200 lg:sticky lg:inset-auto lg:top-0 lg:h-screen lg:flex-col lg:justify-start lg:gap-100 lg:px-0 lg:pt-500">
+          <span className="mb-400 hidden size-[28px] items-end justify-center gap-[3px] lg:flex" aria-hidden="true">
+            <i className="block h-[10px] w-[5px] bg-white" /><i className="block h-[18px] w-[5px] bg-white" /><i className="block h-[26px] w-[5px] bg-white" /><i className="block h-[14px] w-[5px] bg-white" />
+          </span>
+          {NAV.map(({ page: p, label, icon: Icon }) => (
+            <button
+              key={p}
+              type="button"
+              onClick={() => go(p)}
+              aria-label={label}
+              aria-current={page === p ? 'page' : undefined}
+              title={label}
+              className={cn(
+                'group relative grid size-[40px] place-items-center rounded-[8px] text-chrome-foreground outline-none transition-colors hover:bg-chrome-active focus-visible:outline-2 focus-visible:outline-white',
+                page === p && 'bg-white text-chrome'
+              )}
+            >
+              <Icon className="icon-size-300" />
+              <span className="pointer-events-none absolute left-[calc(100%+10px)] top-1/2 z-50 hidden -translate-y-1/2 whitespace-nowrap rounded-[3px] bg-foreground px-200 py-100 text-100 text-background opacity-0 shadow-[var(--shadow-lift)] transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 lg:block">
+                {label}
+              </span>
+            </button>
+          ))}
+        </nav>
 
-        <div className="min-w-0">
-          <header className="sticky top-0 z-30 border-b border-border bg-card">
-            <div className="flex items-center gap-300 px-400 py-200 lg:px-600">
-              <button type="button" className="rounded-md p-200 hover:bg-hover lg:hidden" onClick={() => setNavOpen(true)} aria-label="Open menu">
-                <Menu className="icon-size-300" />
-              </button>
+        <div className="min-w-0 pb-[56px] lg:pb-0">
+          <header className="sticky top-0 z-30 bg-[#6e9bb0] text-white">
+            <div className="flex flex-wrap items-center gap-x-500 gap-y-200 px-400 py-300 lg:min-h-[84px] lg:px-600">
               <div className="min-w-0">
-                <div className="truncate text-300 font-semibold">
-                  GE Vernova <span className="font-normal text-muted-foreground">|</span> Component Intelligence
+                <div className="text-100 uppercase tracking-[0.16em] text-white/80">GE Vernova · Global Procurement &amp; Supply Risk</div>
+                <div className="font-heading text-[length:var(--text-hero-900)] font-light leading-[1.2] tracking-[-0.01em] lg:text-[length:44px]">
+                  Component Intelligence
                 </div>
-                <div className="hidden truncate text-100 text-muted-foreground sm:block">Global Procurement &amp; Supply Risk Management</div>
               </div>
+              <h1 className="rounded-full bg-white/20 px-300 py-100 font-heading text-200 font-semibold">{current.label}</h1>
               <form
-                className="relative ml-auto hidden w-full max-w-[320px] md:block"
+                className="relative ml-auto hidden w-full max-w-[260px] md:block"
                 role="search"
                 onSubmit={(e) => {
                   e.preventDefault();
                   go('components', query.trim() ? { search: query.trim() } : {});
                 }}
               >
-                <Search className="pointer-events-none absolute left-200 top-1/2 icon-size-200 -translate-y-1/2 text-muted-foreground" />
+                <Search className="pointer-events-none absolute left-200 top-1/2 icon-size-200 -translate-y-1/2 text-white/80" />
                 <input
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search components…"
+                  placeholder="Search a component…"
                   aria-label="Global search"
-                  className="w-full rounded-md border border-input bg-secondary py-[6px] pl-700 pr-200 text-200 outline-none focus:border-ring focus:bg-card"
+                  className="w-full rounded-[3px] border-0 bg-white/20 py-200 pl-700 pr-200 text-200 text-white outline-none placeholder:text-white/70 focus:bg-white/30"
                 />
               </form>
-              <span className="ml-auto hidden whitespace-nowrap rounded-sm border border-warn px-200 py-[2px] text-100 font-semibold text-warn sm:inline md:ml-0">
-                POC · Synthetic Data
-              </span>
-              <Button variant="ghost" onClick={refresh} disabled={store.refreshing} aria-label="Refresh data" className="ml-auto sm:ml-0">
+              <Button variant="ghost" onClick={refresh} disabled={store.refreshing} aria-label="Refresh data" className="ml-auto text-white hover:bg-white/20 md:ml-0">
                 <RefreshCw className={cn('icon-size-200', store.refreshing && 'animate-spin')} />
               </Button>
-              <div className="flex items-center gap-200" title={user || 'Signed-in user'}>
-                <span className="flex size-[30px] items-center justify-center rounded-full bg-primary text-100 font-bold text-primary-foreground" aria-hidden="true">
-                  {initials}
-                </span>
-                <span className="hidden max-w-[200px] truncate text-200 xl:inline">{user || 'Signed in'}</span>
-              </div>
+              <span title={user || 'Signed-in user'} className="grid size-[32px] place-items-center rounded-full border border-white/70 text-100 font-semibold" aria-hidden="true">
+                {initials}
+              </span>
             </div>
           </header>
 
-          <main className="px-400 pb-800 pt-500 lg:px-600">
-            <div className="mb-400">
-              <h1 className="text-[length:var(--text-600)] font-semibold leading-tight">{current.label}</h1>
-              <p className="text-200 text-muted-foreground">
-                {store.status === 'ready'
-                  ? `${store.items.length} components · live from dbo.ComponentsPOC${store.lastLoaded ? ` · refreshed ${store.lastLoaded.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}` : ''}`
-                  : store.status === 'loading'
-                    ? 'Loading from dbo.ComponentsPOC…'
-                    : 'Fabric SQL is unreachable'}
-              </p>
-            </div>
+          <main className="px-400 pb-800 pt-400 lg:px-600">
+            <p className="mb-400 text-200 text-muted-foreground">
+              {store.status === 'ready'
+                ? `${store.items.length} components · live from dbo.Components${store.lastLoaded ? ` · refreshed ${store.lastLoaded.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}` : ''}`
+                : store.status === 'loading'
+                  ? 'Loading from dbo.Components…'
+                  : 'Fabric SQL is unreachable'}
+            </p>
 
             {store.status === 'loading' ? (
               <div className="space-y-300" aria-busy="true" aria-label="Loading">
                 <div className="grid grid-cols-2 gap-300 md:grid-cols-3 xl:grid-cols-6">
-                  {Array.from({ length: 6 }, (_, i) => <div key={i} className="h-[84px] animate-pulse rounded-lg bg-muted" />)}
+                  {Array.from({ length: 6 }, (_, i) => <div key={i} className="h-[84px] ink-pulse rounded-[3px] bg-card" />)}
                 </div>
-                <div className="h-[280px] animate-pulse rounded-lg bg-muted" />
+                <div className="h-[280px] ink-pulse rounded-[3px] bg-card" />
               </div>
             ) : store.status === 'error' ? (
-              <div role="alert" className="rounded-lg border border-destructive bg-crit-soft p-500">
-                <h2 className="text-400 font-semibold text-crit">Could not read dbo.ComponentsPOC</h2>
+              <div role="alert" className="rounded-[12px] border-l-4 border-destructive bg-crit-soft p-500">
+                <h2 className="font-heading text-500 font-normal text-crit">Could not read dbo.Components</h2>
                 <p className="mt-100 break-words text-300">{store.error}</p>
                 <p className="mt-200 text-200 text-muted-foreground">
                   No data is shown instead: Fabric SQL is the single source of truth. Check that the connector is added
@@ -234,7 +207,7 @@ export function ComponentsApp() {
             ) : (
               <>
                 {store.error ? (
-                  <div role="alert" className="mb-300 rounded-md border border-warn bg-warn-soft px-300 py-200 text-200">
+                  <div role="alert" className="mb-300 rounded-[6px] border-l-4 border-warn bg-warn-soft px-300 py-200 text-200">
                     Last refresh failed: {store.error}. The data below is the last version read from SQL.
                   </div>
                 ) : null}
@@ -288,7 +261,7 @@ export function ComponentsApp() {
           >
             <p>
               <strong className="font-monospace text-foreground">{confirm.partNumber}</strong> (ComponentID {confirm.componentId}) will be
-              removed from dbo.ComponentsPOC. This cannot be undone.
+              removed from dbo.Components. This cannot be undone.
             </p>
           </Modal>
         ) : null}

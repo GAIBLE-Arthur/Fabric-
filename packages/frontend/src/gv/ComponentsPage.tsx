@@ -115,7 +115,7 @@ export function ComponentsPage({ items, initial, refreshing, onRefresh, onAdd, o
             <Button onClick={onRefresh} disabled={refreshing} aria-label="Refresh data">
               <RefreshCw className={cn('icon-size-100', refreshing && 'animate-spin')} /> Refresh
             </Button>
-            <Button onClick={() => downloadCsv(filtered, 'ComponentsPOC.csv')} disabled={!filtered.length}>
+            <Button onClick={() => downloadCsv(filtered, 'Components.csv')} disabled={!filtered.length}>
               <Download className="icon-size-100" /> Export CSV
             </Button>
             <Button variant="primary" onClick={onAdd}>

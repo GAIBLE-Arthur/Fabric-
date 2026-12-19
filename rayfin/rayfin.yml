@@ -11,6 +11,8 @@ services:
       enabled: false
     allowedRedirectUris:
       - http://localhost:5173
+      - http://127.0.0.1:5173
+      - https://satin-fawn-531e5dd3e0-northeurope.webapp.fabricapps.net
   data:
     enabled: false
     path: packages/data
@@ -24,3 +26,20 @@ services:
     assetAccess: protected
     embedded:
       only: false
+  storage:
+    enabled: false
+  functions:
+    enabled: false
+connectors:
+  - name: components
+    type: fabric-sqldatabase
+    config:
+      workspaceId: af93c237-8013-4d2b-8739-266ba032e872
+      itemId: a1e2a322-a9bf-401c-a47e-92c87a3717b0
+    auth:
+      type: application
+    operations:
+      - name: read
+      - name: create
+      - name: update
+      - name: delete

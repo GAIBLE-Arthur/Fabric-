@@ -44,14 +44,14 @@ describe('ComponentsApp', () => {
   it('shows dashboard KPIs computed from the SQL rows', async () => {
     render(<ComponentsApp />);
     const total = await screen.findByText('Total components');
-    expect(total.nextSibling).toHaveTextContent('2');
-    expect(screen.getByText('Total inventory value').nextSibling).toHaveTextContent('$4,641');
+    expect(total.parentElement).toHaveTextContent('2');
+    expect(screen.getByText('Total inventory value').parentElement).toHaveTextContent('$4,641');
   });
 
   it('shows an explicit error and no data when SQL cannot be read', async () => {
     api.listComponents.mockRejectedValue(new Error('Forbidden'));
     render(<ComponentsApp />);
-    expect(await screen.findByText('Could not read dbo.ComponentsPOC')).toBeInTheDocument();
+    expect(await screen.findByText('Could not read dbo.Components')).toBeInTheDocument();
     expect(screen.queryByText('Total components')).not.toBeInTheDocument();
   });
 
