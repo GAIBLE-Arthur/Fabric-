@@ -70,7 +70,7 @@ export function SuppliersPage({ items, onView }: { items: Component[]; onView(c:
         subtitle="Derived from the Manufacturer and Distributor columns only"
         flush
         action={
-          <div className="inline-flex rounded-md border border-input p-[2px] text-100" role="group" aria-label="Supplier type">
+          <div className="inline-flex border border-input p-[2px] text-100" role="group" aria-label="Supplier type">
             {(['manufacturer', 'distributor'] as SupplierKind[]).map((k) => (
               <button
                 key={k}
@@ -127,7 +127,7 @@ export function SuppliersPage({ items, onView }: { items: Component[]; onView(c:
               <li key={c.componentId}>
                 <button type="button" onClick={() => onView(c)} className="flex w-full items-center justify-between gap-300 px-400 py-200 text-left hover:bg-hover">
                   <span className="min-w-0">
-                    <span className="block font-monospace text-100 font-semibold">{c.partNumber}</span>
+                    <span className="block font-monospace text-200 font-semibold">{c.partNumber}</span>
                     <span className="block truncate text-200 text-muted-foreground">{c.description}</span>
                   </span>
                   <span className="flex shrink-0 items-center gap-200">
@@ -154,7 +154,7 @@ const RISK_RANK: Record<string, number> = { Critical: 4, High: 3, Medium: 2, Low
 
 export function RiskRules() {
   return (
-    <div className="rounded-md border border-border bg-secondary p-300 text-200">
+    <div className="border-l-2 border-primary bg-secondary p-300 text-200">
       <div className="flex items-center gap-100 font-semibold">
         <Info className="icon-size-100 text-primary" /> Heuristic rules (documented, not predictions)
       </div>
@@ -205,7 +205,7 @@ export function RisksPage({ items, onView }: { items: Component[]; onView(c: Com
                   type="button"
                   aria-pressed={on}
                   onClick={() => setReasons(on ? reasons.filter((y) => y !== x) : [...reasons, x])}
-                  className={cn('rounded-full border px-300 py-100 text-200 font-medium', on ? 'border-primary bg-accent text-primary' : 'border-input text-muted-foreground hover:bg-hover')}
+                  className={cn('border px-300 py-100 text-200 font-medium', on ? 'border-primary bg-accent text-primary' : 'border-input text-muted-foreground hover:bg-hover')}
                 >
                   {REASON_LABEL[x]} <span className="tabular-nums">({items.filter((c) => riskReasons(c).includes(x)).length})</span>
                 </button>
@@ -263,7 +263,7 @@ export function RisksPage({ items, onView }: { items: Component[]; onView(c: Com
                       </span>
                     </td>
                     <td className="px-300 py-200">
-                      <button type="button" className="font-monospace text-100 font-semibold text-primary hover:underline" onClick={(e) => { e.stopPropagation(); onView(c); }}>
+                      <button type="button" className="font-monospace text-200 font-semibold text-primary hover:underline" onClick={(e) => { e.stopPropagation(); onView(c); }}>
                         {c.partNumber}
                       </button>
                       <div className="max-w-[240px] truncate text-muted-foreground">{c.manufacturer} · {c.distributor}</div>
@@ -308,7 +308,7 @@ export function SettingsPage({ user, count, lastLoaded, isDark, onToggleTheme }:
         <dl>
           {row('Fabric workspace', 'salut')}
           {row('SQL database', 'DB')}
-          {row('Table', <code className="font-monospace">dbo.ComponentsPOC</code>)}
+          {row('Table', <code className="font-monospace">dbo.Components</code>)}
           {row('Connector', <span><code className="font-monospace">fabric-sqldatabase</code> · alias <code className="font-monospace">components</code> · read, create, update, delete</span>)}
           {row('Rows loaded', String(count))}
           {row('Last refresh', lastLoaded ? lastLoaded.toLocaleString('en-US') : '—')}

@@ -181,7 +181,7 @@ export function ComponentPanel({ mode, items, saving, onClose, onEdit, onSave }:
                 <Fact label="Inventory value">{fmt.money0.format(inventoryValue(current))}</Fact>
               </dl>
               {riskReasons(current).length ? (
-                <div className="mt-300 rounded-md bg-secondary p-300 text-200">
+                <div className="mt-300 border-l-2 border-primary bg-secondary p-300 text-200">
                   <div className="font-semibold">Flagged for</div>
                   <ul className="mt-100 list-inside list-disc text-muted-foreground">
                     {riskReasons(current).map((r) => <li key={r}>{REASON_LABEL[r]}</li>)}
@@ -260,7 +260,7 @@ export function ComponentPanel({ mode, items, saving, onClose, onEdit, onSave }:
               <datalist id="gv-distributors">{uniqueSorted(items, (c) => c.distributor).map((v) => <option key={v} value={v} />)}</datalist>
             </div>
             <footer className="flex items-center justify-between gap-200 border-t border-border px-500 py-300">
-              <span className="text-100 text-muted-foreground">{touched && !valid ? 'Fix the highlighted fields.' : 'Saved directly to dbo.ComponentsPOC.'}</span>
+              <span className="text-100 text-muted-foreground">{touched && !valid ? 'Fix the highlighted fields.' : 'Saved directly to dbo.Components.'}</span>
               <div className="flex gap-200">
                 <Button onClick={onClose} disabled={saving}>Cancel</Button>
                 <Button type="submit" variant="primary" disabled={saving}>

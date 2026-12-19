@@ -1,7 +1,7 @@
 import { getRayfinClient } from '@/lib/rayfin-client';
 
 /**
- * One row of dbo.ComponentsPOC. Fabric SQL is the single source of truth:
+ * One row of dbo.Components. Fabric SQL is the single source of truth:
  * every function below reads from or writes to the table through the native
  * fabric-sqldatabase connector. Nothing is cached in browser storage.
  */
@@ -81,7 +81,7 @@ function toWrite(input: Partial<ComponentInput>) {
 
 async function table() {
   const client = await getRayfinClient();
-  return client.connectors.components.ComponentsPOC;
+  return client.connectors.components.Components;
 }
 
 export async function listComponents(): Promise<Component[]> {

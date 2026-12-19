@@ -44,5 +44,9 @@
   },
   "rayfinPacks": [
     "connectors"
-  ]
+  ],
+  "dependencies": {
+    "@microsoft/rayfin-connector-fabric-graphql": "^2.1.0",
+    "@microsoft/rayfin-connectors": "^2.1.0"
+  }
 }

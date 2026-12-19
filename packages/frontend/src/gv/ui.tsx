@@ -14,17 +14,17 @@ export function Panel({ title, subtitle, action, children, className, flush }: {
   flush?: boolean;
 }) {
   return (
-    <section className={cn('min-w-0 rounded-lg border border-border bg-card shadow-[0_1px_2px_rgba(11,43,42,0.04)]', className)}>
+    <section className={cn('min-w-0 rounded-[12px] bg-card px-500 shadow-[var(--shadow-card)]', className)}>
       {title ? (
-        <header className="flex items-start justify-between gap-300 border-b border-border px-400 py-300">
+        <header className="flex items-start justify-between gap-300 pt-400 pb-100">
           <div>
-            <h2 className="text-300 font-semibold">{title}</h2>
+            <h2 className="font-heading text-500 font-normal">{title}</h2>
             {subtitle ? <p className="text-200 text-muted-foreground">{subtitle}</p> : null}
           </div>
           {action}
         </header>
       ) : null}
-      <div className={cn(!flush && 'p-400')}>{children}</div>
+      <div className={cn(!flush ? 'pb-500 pt-300' : '-mx-500 pb-100 pt-200')}>{children}</div>
     </section>
   );
 }
@@ -38,14 +38,14 @@ export function Kpi({ label, value, hint, tone, onClick }: {
 }) {
   const body = (
     <>
-      <div className="text-200 font-medium text-muted-foreground">{label}</div>
-      <div className={cn('mt-100 text-[length:var(--text-600)] font-semibold leading-tight tabular-nums', tone)}>{value}</div>
-      {hint ? <div className="mt-100 text-100 text-muted-foreground">{hint}</div> : null}
+      <div className="text-300 font-semibold leading-tight">{label}</div>
+      <div className={cn('mt-auto pt-400 text-right font-heading text-[length:var(--text-hero-900)] font-light leading-none tabular-nums', tone)}>{value}</div>
+      {hint ? <div className="mt-100 text-right text-100 text-muted-foreground">{hint}</div> : null}
     </>
   );
-  const cls = 'flex min-w-0 flex-col justify-start rounded-lg border border-border bg-card px-400 py-300 text-left';
+  const cls = 'flex min-h-[128px] min-w-0 flex-col justify-start rounded-[3px] bg-card p-400 text-left shadow-[0_1px_4px_rgb(22_64_90/0.25)]';
   return onClick ? (
-    <button type="button" onClick={onClick} className={cn(cls, 'hover:border-primary focus-visible:outline-2 focus-visible:outline-ring')}>
+    <button type="button" onClick={onClick} className={cn(cls, 'hover:shadow-[0_3px_10px_rgb(22_64_90/0.3)] focus-visible:outline-2 focus-visible:outline-ring')}>
       {body}
     </button>
   ) : (
@@ -56,8 +56,7 @@ export function Kpi({ label, value, hint, tone, onClick }: {
 export function RiskBadge({ level }: { level: string }) {
   if (!level) return <span className="text-muted-foreground">—</span>;
   return (
-    <span className={cn('inline-flex items-center gap-100 rounded-sm px-200 py-[2px] text-100 font-semibold', riskTone(level).soft)}>
-      <span className={cn('size-[6px] rounded-full', riskTone(level).fill)} aria-hidden="true" />
+    <span className={cn('inline-block rounded-full px-300 py-[1px] text-100 font-semibold text-white', riskTone(level).fill)}>
       {level}
     </span>
   );
@@ -65,7 +64,13 @@ export function RiskBadge({ level }: { level: string }) {
 
 export function StatusBadge({ status }: { status: string }) {
   if (!status) return <span className="text-muted-foreground">—</span>;
-  return <span className={cn('inline-block whitespace-nowrap rounded-sm px-200 py-[2px] text-100 font-medium', statusTone(status))}>{status}</span>;
+  const tone = statusTone(status).split(' ').filter((c) => c.startsWith('text-')).join(' ');
+  return (
+    <span className={cn('inline-flex items-center gap-100 whitespace-nowrap text-200', tone)}>
+      <span className="size-[7px] rounded-full bg-current" aria-hidden="true" />
+      {status}
+    </span>
+  );
 }
 
 export function Button({ variant = 'secondary', className, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -76,9 +81,9 @@ export function Button({ variant = 'secondary', className, ...props }: React.But
       type="button"
       {...props}
       className={cn(
-        'inline-flex items-center justify-center gap-100 whitespace-nowrap rounded-md px-300 py-[6px] text-200 font-semibold outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex items-center justify-center gap-200 whitespace-nowrap rounded-[3px] px-400 py-[8px] text-200 font-medium outline-none transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring disabled:cursor-not-allowed disabled:opacity-50',
         variant === 'primary' && 'bg-primary text-primary-foreground hover:brightness-110',
-        variant === 'secondary' && 'border border-input bg-card text-foreground hover:bg-hover',
+        variant === 'secondary' && 'border border-primary bg-transparent text-primary hover:bg-hover',
         variant === 'ghost' && 'text-foreground hover:bg-hover',
         variant === 'danger' && 'bg-destructive text-destructive-foreground hover:brightness-110',
         className
@@ -88,7 +93,7 @@ export function Button({ variant = 'secondary', className, ...props }: React.But
 }
 
 export const fieldCls =
-  'w-full rounded-md border border-input bg-card px-200 py-[6px] text-400 outline-none focus:border-ring focus:ring-1 focus:ring-ring sm:text-200 aria-[invalid=true]:border-destructive';
+  'w-full rounded-[3px] border border-input bg-card px-200 py-[7px] text-400 outline-none focus:border-foreground sm:text-300 aria-[invalid=true]:border-destructive';
 
 export interface Datum {
   label: string;
@@ -104,7 +109,7 @@ export function BarList({ data, format, onSelect, labelWidth = 120 }: {
   labelWidth?: number;
 }) {
   const max = Math.max(...data.map((d) => d.value), 0) || 1;
-  if (data.length === 0) return <p className="text-200 text-muted-foreground">No data.</p>;
+  if (data.length === 0) return <p className="text-200 text-muted-foreground">Aucune donnée.</p>;
   return (
     <ul className="space-y-200">
       {data.map((d) => {
@@ -114,8 +119,8 @@ export function BarList({ data, format, onSelect, labelWidth = 120 }: {
               {d.label}
             </span>
             <span className="flex min-w-0 flex-1 items-center gap-200">
-              <span className="h-[12px] min-w-[2px] rounded-sm" style={{ width: `${(d.value / max) * 100}%` }}>
-                <span className={cn('block h-full w-full rounded-sm', d.tone ?? 'bg-primary')} />
+              <span className="h-[12px] min-w-[2px] rounded-none" style={{ width: `${(d.value / max) * 100}%` }}>
+                <span className={cn('block h-full w-full rounded-none', d.tone ?? 'bg-primary')} />
               </span>
               <span className="whitespace-nowrap text-100 font-semibold tabular-nums">{format(d.value)}</span>
             </span>
@@ -127,7 +132,7 @@ export function BarList({ data, format, onSelect, labelWidth = 120 }: {
               <button
                 type="button"
                 onClick={() => onSelect(d.label)}
-                className="flex w-full items-center gap-200 rounded-sm text-left hover:bg-hover focus-visible:outline-2 focus-visible:outline-ring"
+                className="flex w-full items-center gap-200 rounded-none text-left hover:bg-hover focus-visible:outline-2 focus-visible:outline-ring"
                 title={`${d.label}: ${format(d.value)}`}
               >
                 {row}
@@ -165,7 +170,7 @@ export function Columns({ data, format, onSelect }: {
         >
           <span className="text-100 font-semibold tabular-nums">{format(d.value)}</span>
           <span
-            className={cn('w-full max-w-[44px] rounded-t-sm group-enabled:group-hover:brightness-110', d.tone ?? 'bg-primary')}
+            className={cn('w-full max-w-[44px] group-enabled:group-hover:brightness-110', d.tone ?? 'bg-primary')}
             style={{ height: `${Math.max((d.value / max) * 120, d.value ? 3 : 1)}px` }}
           />
           <span className="w-full truncate text-center text-100 text-muted-foreground">{d.label}</span>
@@ -218,10 +223,10 @@ export function Donut({ data, center, onSelect }: {
               type="button"
               disabled={!onSelect}
               onClick={() => onSelect?.(d.label)}
-              className="flex w-full items-center justify-between gap-200 rounded-sm px-100 py-[2px] text-200 enabled:hover:bg-hover"
+              className="flex w-full items-center justify-between gap-200 rounded-none px-100 py-[2px] text-200 enabled:hover:bg-hover"
             >
               <span className="flex items-center gap-200">
-                <span className={cn('size-[10px] rounded-sm', d.tone ?? 'bg-primary')} aria-hidden="true" />
+                <span className={cn('size-[10px] rounded-none', d.tone ?? 'bg-primary')} aria-hidden="true" />
                 {d.label}
               </span>
               <span className="font-semibold tabular-nums">
@@ -248,9 +253,9 @@ export function Modal({ title, children, footer, onClose, labelledBy = 'modal-ti
   }, []);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-chrome/40 p-400" onKeyDown={(e) => e.key === 'Escape' && onClose()}>
-      <div ref={ref} role="alertdialog" aria-modal="true" aria-labelledby={labelledBy} className="w-full max-w-[440px] rounded-lg border border-border bg-card shadow-xl">
+      <div ref={ref} role="alertdialog" aria-modal="true" aria-labelledby={labelledBy} className="w-full max-w-[440px] rise-in rounded-[12px] bg-card shadow-[var(--shadow-float)]">
         <div className="px-500 pb-300 pt-500">
-          <h2 id={labelledBy} className="text-400 font-semibold">{title}</h2>
+          <h2 id={labelledBy} className="font-heading text-500 font-normal">{title}</h2>
           <div className="mt-200 text-300 text-muted-foreground">{children}</div>
         </div>
         <div className="flex justify-end gap-200 border-t border-border px-500 py-300">{footer}</div>
@@ -267,7 +272,7 @@ export function ToastHost({ toasts, dismiss }: { toasts: Toast[]; dismiss(id: nu
           key={t.id}
           role={t.kind === 'error' ? 'alert' : 'status'}
           className={cn(
-            'pointer-events-auto flex items-start gap-200 rounded-md border bg-card px-300 py-200 text-200 shadow-lg',
+            'rise-in pointer-events-auto flex items-start gap-200 rounded-[6px] border-l-4 border-y border-r bg-card px-300 py-200 text-200 shadow-[var(--shadow-lift)]',
             t.kind === 'success' ? 'border-ok' : 'border-destructive'
           )}
         >
